@@ -584,18 +584,178 @@ papertitle {
   margin: 24px 0;
 }
 
+/* Header: intro | portrait on top, lyric below the intro, keyword cloud under the portrait.
+   Column split and paddings match the old two-cell table exactly. */
+.hero {
+  --hero-pad: min(21.875px, 2.5vw);
+  --cloud-w: 236px;
+  display: grid;
+  grid-template-columns: 63% 37%;
+  grid-template-areas:
+    "intro portrait"
+    "epigraph .";
+  width: 100%;
+  max-width: 875px;
+  margin: 0 auto;
+}
+
+.hero__intro {
+  grid-area: intro;
+  align-self: center;
+  padding: var(--hero-pad);
+}
+
+.hero__portrait {
+  grid-area: portrait;
+  padding: var(--hero-pad);
+}
+
+/* same footprint as before: up to 220px, 40px in from the cell's right edge */
+.portrait {
+  position: relative;
+  width: min(100%, 220px);
+  margin: 0 40px 0 auto;
+}
+
 .avatar {
   border-radius: 50%;
   display: block;
   width: 100%;
-  max-width: 220px;
-  margin-left: auto;
-  margin-right: 40px;
   transition: box-shadow 0.25s ease-in-out;
 }
 
-.avatar:hover {
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+.portrait__ring {
+  position: absolute;
+  inset: -7px;
+  width: calc(100% + 14px);
+  height: calc(100% + 14px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.portrait__ring circle {
+  fill: none;
+  stroke: url(#portrait-ring-gradient);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  vector-effect: non-scaling-stroke;
+}
+
+.hero__epigraph {
+  grid-area: epigraph;
+  align-self: center;
+  width: auto;
+  max-width: none;
+  margin: 8px 0 12px clamp(0px, calc(50vw - 422.5px), 15px);
+}
+
+/* The cloud's centre sits on the portrait's centre line (40px + 110px in from the right).
+   Vertically it is centred in the empty run from the portrait's bottom edge down to the cap
+   line of the News heading, so the space above and below it is equal at every width. The box
+   spans the whole right column, starts under the 220px portrait and reaches --news-cap past
+   the header's bottom (the News table's spacing plus the heading's half-leading). It never
+   sizes the rows, so the header keeps its original height. */
+.hero__cloud {
+  --news-cap: 41px;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+  margin: calc(var(--hero-pad) + 220px) 0 calc(-1 * var(--news-cap));
+  padding: 0 var(--hero-pad);
+  pointer-events: none;
+}
+
+.hero__cloud > * {
+  pointer-events: auto;
+}
+
+.kw-cloud {
+  display: block;
+  flex: 0 0 auto;
+  width: var(--cloud-w);
+  height: auto;
+  /* The portrait's centre: 150px in from the right, or 110px in from the left once the
+     column is too narrow for the portrait's 40px right margin. */
+  margin-left: calc(max(110px, 100% - 150px) - var(--cloud-w) / 2);
+  overflow: visible;
+  font-family: "Outfit", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+}
+
+.kw-cloud .kw {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* One hue per field: embodied intelligence / foundation-model post-training & agents / evaluation.
+   The same blue -> teal -> amber family as the paper-link gradient. */
+.kw-cloud {
+  --kw-embodied: #2149c1;
+  --kw-llm: #0a8270;
+  --kw-eval: #c2620c;
+}
+
+.kw--embodied { fill: var(--kw-embodied); }
+.kw--llm { fill: var(--kw-llm); }
+.kw--eval { fill: var(--kw-eval); }
+
+/* Research groups: Selected Works / Other Contributions */
+.research-group {
+  width: 100%;
+  max-width: 875px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.research-group__title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0 8px;
+  color: var(--text-secondary);
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.research-group__title::after {
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, #e5e7eb, transparent);
+  content: "";
+}
+
+.research-group--other {
+  margin-top: 18px;
+  margin-bottom: 8px;
+}
+
+.other-works {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Co-authored papers: same content as before, without the figure column. */
+.other-work {
+  padding: 12px 15px 12px 16px;
+  border-left: 2px solid #eef0f3;
+  transition: border-color 0.2s ease;
+}
+
+.other-work + .other-work {
+  margin-top: 10px;
+}
+
+.other-work:hover {
+  border-left-color: #bfdbfe;
 }
 
 .paper-row {
@@ -605,12 +765,8 @@ papertitle {
   transition: background-color 0.2s ease-out;
 }
 
+/* Selected works sit under their own heading, so the tint only marks the row under the pointer. */
 .paper-row.highlight-paper:hover {
-  background-color: #e0f2fe;
-}
-
-.paper-row.highlight-paper,
-.paper-row[bgcolor="#ffffd0"] {
   background-color: var(--highlight-blue);
 }
 
@@ -756,6 +912,18 @@ em {
 
 .paper-row a:hover {
   color: var(--accent-orange);
+}
+
+.other-work a {
+  color: var(--text-primary);
+}
+
+.other-work a:hover {
+  color: var(--accent-orange);
+}
+
+.other-work > .paper-project-title {
+  color: var(--link-color);
 }
 
 /* Override: paper title link should be blue */
@@ -956,14 +1124,40 @@ em {
     text-align: center;
   }
 
-  /* Avatar */
-  .avatar {
-    max-width: 180px;
-    margin: 0 auto 20px;
+  /* Header stacks: intro, portrait, keyword cloud, lyric */
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "intro"
+      "portrait"
+      "cloud"
+      "epigraph";
   }
 
-  .avatar-cell {
-    max-width: 100% !important;
+  .hero__intro,
+  .hero__portrait {
+    padding: 16px;
+  }
+
+  .portrait {
+    width: 180px;
+    margin: 0 auto;
+  }
+
+  .hero__cloud {
+    grid-area: cloud;
+    justify-content: center;
+    margin: 4px 0 10px;
+    padding: 0 16px;
+  }
+
+  .kw-cloud {
+    width: min(100%, var(--cloud-w));
+    margin: 0 auto;
+  }
+
+  .hero__epigraph {
+    margin: 8px 0 12px;
   }
 
   /* Research section headings */
@@ -1038,6 +1232,213 @@ em {
 
   .paper-links-group--extended .paper-link-item:nth-child(3) .paper-link-separator {
     display: none;
+  }
+}
+
+/* ---------- Page-load choreography (about two seconds, transforms and opacity only) ----------
+   Portrait focuses in and a gradient ring draws once around it; the name sharpens and the
+   Chinese name is brushed in left to right; the keyword cloud blooms from its centre outwards;
+   the lyric lines arrive one by one. Every animation fills backwards only, so the settled page
+   is exactly the static one. */
+@media (prefers-reduced-motion: no-preference) {
+  .portrait .avatar {
+    animation: hero-focus 1.1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .portrait__ring circle {
+    animation: ring-draw 1.9s cubic-bezier(0.45, 0, 0.2, 1) 0.35s backwards;
+  }
+
+  .name > span:first-child {
+    animation: hero-sharpen 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards;
+  }
+
+  .name-divider {
+    animation: divider-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s backwards;
+  }
+
+  .chinese-name {
+    animation: ink-brush 1.15s cubic-bezier(0.65, 0, 0.35, 1) 0.5s backwards;
+  }
+
+  .hero__intro > :not(.name) {
+    animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .hero__intro > :nth-child(2) { animation-delay: 0.32s; }
+  .hero__intro > :nth-child(3) { animation-delay: 0.41s; }
+  .hero__intro > :nth-child(4) { animation-delay: 0.5s; }
+  .hero__intro > :nth-child(5) { animation-delay: 0.59s; }
+
+  .kw-cloud .kw {
+    animation: kw-bloom 0.85s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+    animation-delay: calc(0.72s + var(--i, 0) * 75ms);
+  }
+
+  .hero__epigraph {
+    animation: quote-rule 0.9s ease-out 0.7s backwards;
+  }
+
+  .hero__epigraph .lyric-line,
+  .hero__epigraph cite {
+    animation: lyric-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .hero__epigraph .lyric-line:nth-child(1) { animation-delay: 0.82s; }
+  .hero__epigraph .lyric-line:nth-child(2) { animation-delay: 0.95s; }
+  .hero__epigraph .lyric-line:nth-child(3) { animation-delay: 1.08s; }
+  .hero__epigraph .lyric-line:nth-child(4) { animation-delay: 1.21s; }
+  .hero__epigraph cite { animation-delay: 1.4s; }
+
+  .section-nav.is-ready {
+    animation-delay: 0.45s;
+  }
+
+  /* Below the fold: each block fades up once as it scrolls in (reveal.js adds .is-revealed). */
+  @media screen {
+    .js [data-reveal]:not(.is-revealed) {
+      opacity: 0;
+    }
+
+    .js [data-reveal].is-revealed {
+      animation: reveal-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .js tr[data-reveal].is-revealed {
+      animation-name: reveal-fade;
+    }
+  }
+}
+
+@keyframes hero-focus {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes ring-draw {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  12% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hero-sharpen {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes divider-grow {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ink-brush {
+  from {
+    opacity: 0.3;
+    clip-path: inset(-20% 100% -20% -5%);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-20% -5% -20% -5%);
+    filter: blur(0);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kw-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes quote-rule {
+  from {
+    border-left-color: transparent;
+  }
+}
+
+@keyframes lyric-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 

@@ -5,7 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" content="Mingleyang Li ｜ 李铭乐洋" />
     <title>Mingleyang Li | 李铭乐洋</title>
-    <link rel="stylesheet" href="stylesheet.css?v=20261115-1" />
+    <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png?v=1" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="stylesheet" href="stylesheet.css?v=20261207-7" />
+    <script>
+      // Lets the stylesheet hold below-the-fold sections for the scroll reveal; without JS nothing is hidden.
+      document.documentElement.classList.add("js");
+      // If reveal.js never runs, show everything rather than leave sections hidden.
+      setTimeout(function () {
+        if (!window.__revealReady) document.documentElement.classList.remove("js");
+      }, 3000);
+    </script>
   </head>
   <body>
     <aside class="section-nav" aria-label="Page sections">
@@ -18,62 +30,87 @@
       </div>
     </aside>
 
-    <table id="about" class="page-section" data-nav-section data-nav-label="About" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;max-width:875px;">
-      <!-- Header Section with Name and Avatar -->
-      <tr style="padding:0px">
-        <td style="padding:2.5%;width:63%;vertical-align:middle">
-          <p class="name">
-            <span>Mingleyang Li</span>
-            <span class="name-divider" aria-hidden="true">|</span>
-            <span class="chinese-name" lang="zh-CN">李铭乐洋</span>
-          </p>
-          <p class="profile-intro">
-            I am a second-year undergraduate student at <a href="https://english.pku.edu.cn/">Peking University</a>, majoring in Computer Science and Technology in the <a href="https://cfcs.pku.edu.cn/english/research/turing_program/introduction1/index.htm">Turing Class</a>.
-            Before university, I focused on competitive programming and earned direct university admission eligibility through the National Olympiad in Informatics in 2023.
-          </p>
-          <p class="profile-intro">
-            I was first introduced to robotics by Prof. <a href="https://zsdonghao.github.io/">Hao Dong</a>, and later worked closely with <a href="https://wayrise.github.io/">Yuran Wang</a> on robot learning and world&ndash;action models. My research interests focus on embodied intelligence and world&ndash;action models. Currently, I am a Research Intern at <a href="https://naive.ai/en/">Naive AI</a>, working on scientific reasoning task synthesis and evaluation for foundation models.
-          </p>
-          <details class="profile-details" lang="zh-CN">
-            <summary>Chinese version (中文版本)</summary>
-            <div class="profile-details__content">
-              <p>
-                我是北京大学计算机科学与技术专业（图灵班）的大二本科生。在这之前，我主要学习信息学竞赛，并于 2023 年通过全国青少年信息学奥林匹克竞赛获得保送资格。
-              </p>
-              <p>
-                我最初通过<a href="https://zsdonghao.github.io/">董豪</a>教授接触到机器人研究，后来与<a href="https://wayrise.github.io/">王昱然</a>学长深入合作开展机器人学习与世界动作模型（World&ndash;Action Model）方向的工作。我的研究兴趣聚焦于具身智能与世界动作模型；目前在 <a href="https://naive.ai/en/">Naive AI</a> 担任 Research Intern，参与面向基座模型的科学推理任务构建与评测工作。
-              </p>
-            </div>
-          </details>
-          <p class="profile-links">
-            <a class="profile-link" href="mailto:mlyli25@stu.pku.edu.cn"><img class="profile-link__icon" src="assets/files/icon/email.png" width="18" height="18" alt="" />Email</a>
-            <a class="profile-link" href="https://scholar.google.com/citations?hl=zh-CN&user=90LnHc8AAAAJ"><img class="profile-link__icon profile-link__icon--round" src="assets/files/icon/google_scholar.png" width="18" height="18" alt="" />Google Scholar</a>
-            <a class="profile-link" href="https://github.com/d-finite"><img class="profile-link__icon profile-link__icon--round" src="assets/files/icon/github_s.jpg" width="18" height="18" alt="" />GitHub</a>
-            <a class="profile-link" href="https://www.xiaohongshu.com/user/profile/67c12b52000000000601c031"><img class="profile-link__icon" src="assets/files/icon/xiaohongshu.png" width="18" height="18" alt="" /><span lang="zh-CN">小红书</span></a>
-          </p>
-        </td>
-        <td class="avatar-cell" style="padding:2.5%;width:37%;max-width:37%">
-          <img
-            src="images/avatar.jpg"
-            alt="Portrait of Mingleyang Li"
-            class="avatar"
-          />
-        </td>
-      </tr>
-    </table>
-
-    <blockquote class="lyric-quote" lang="zh-HK" aria-label="Lyric excerpt from Eason Chan's 沙龍">
-      <p>
-        <span class="lyric-line">登高峯一秒 得獎一秒</span>
-        <span class="lyric-line">再破紀錄的一秒</span>
-        <span class="lyric-line">港灣晚燈 山頂破曉</span>
-        <span class="lyric-line">摘下懷念 記住美妙</span>
-      </p>
-      <cite>— Eason Chan，《沙龍》</cite>
-    </blockquote>
+    <!-- Header: intro | portrait, then lyric | keyword cloud on one shared centre line. -->
+    <div id="about" class="hero page-section" data-nav-section data-nav-label="About">
+      <div class="hero__intro">
+        <p class="name">
+          <span>Mingleyang Li</span>
+          <span class="name-divider" aria-hidden="true">|</span>
+          <span class="chinese-name" lang="zh-CN">李铭乐洋</span>
+        </p>
+        <p class="profile-intro">
+          I am a second-year undergraduate student at <a href="https://english.pku.edu.cn/">Peking University</a>, majoring in Computer Science and Technology in the <a href="https://cfcs.pku.edu.cn/english/research/turing_program/introduction1/index.htm">Turing Class</a>.
+          Before university, I focused on competitive programming and earned direct university admission eligibility through the National Olympiad in Informatics in 2023.
+        </p>
+        <p class="profile-intro">
+          I was first introduced to robotics by Prof. <a href="https://zsdonghao.github.io/">Hao Dong</a>, and later worked closely with <a href="https://wayrise.github.io/">Yuran Wang</a> on robot learning and world&ndash;action models. My research interests focus on embodied intelligence and world&ndash;action models. Currently, I am a Research Intern at <a href="https://naive.ai/en/">Naive AI</a>, working on scientific reasoning task synthesis and evaluation for foundation models.
+        </p>
+        <details class="profile-details" lang="zh-CN">
+          <summary>Chinese version (中文版本)</summary>
+          <div class="profile-details__content">
+            <p>
+              我是北京大学计算机科学与技术专业（图灵班）的大二本科生。在这之前，我主要学习信息学竞赛，并于 2023 年通过全国青少年信息学奥林匹克竞赛获得保送资格。
+            </p>
+            <p>
+              我最初通过<a href="https://zsdonghao.github.io/">董豪</a>教授接触到机器人研究，后来与<a href="https://wayrise.github.io/">王昱然</a>学长深入合作开展机器人学习与世界动作模型（World&ndash;Action Model）方向的工作。我的研究兴趣聚焦于具身智能与世界动作模型；目前在 <a href="https://naive.ai/en/">Naive AI</a> 担任 Research Intern，参与面向基座模型的科学推理任务构建与评测工作。
+            </p>
+          </div>
+        </details>
+        <p class="profile-links">
+          <a class="profile-link" href="mailto:mlyli25@stu.pku.edu.cn"><img class="profile-link__icon" src="assets/files/icon/email.png" width="18" height="18" alt="" />Email</a>
+          <a class="profile-link" href="https://scholar.google.com/citations?hl=zh-CN&user=90LnHc8AAAAJ"><img class="profile-link__icon profile-link__icon--round" src="assets/files/icon/google_scholar.png" width="18" height="18" alt="" />Google Scholar</a>
+          <a class="profile-link" href="https://github.com/d-finite"><img class="profile-link__icon profile-link__icon--round" src="assets/files/icon/github_s.jpg" width="18" height="18" alt="" />GitHub</a>
+          <a class="profile-link" href="https://www.xiaohongshu.com/user/profile/67c12b52000000000601c031"><img class="profile-link__icon" src="assets/files/icon/xiaohongshu.png" width="18" height="18" alt="" /><span lang="zh-CN">小红书</span></a>
+        </p>
+      </div>
+      <div class="hero__portrait">
+        <div class="portrait">
+          <img src="images/avatar.jpg" alt="Portrait of Mingleyang Li" class="avatar" />
+          <svg class="portrait__ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="portrait-ring-gradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2563eb" />
+                <stop offset="0.5" stop-color="#0891b2" />
+                <stop offset="1" stop-color="#f59e0b" />
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="49" pathLength="1" />
+          </svg>
+        </div>
+      </div>
+      <!-- Research keywords. One typeface (Outfit 500); one hue per field. The headline spans the top edge and the two
+           vertical words form the side edges, so the outer rectangle is exact; rows inside are sized by importance.
+           Centred on the portrait's axis horizontally and on the lyric block's axis vertically. -->
+      <div class="hero__cloud">
+        <svg class="kw-cloud" viewBox="0 0 236 132.34" role="img" aria-labelledby="kw-cloud-title">
+          <title id="kw-cloud-title">Research keywords: World Action Models, Embodied AI, Post-training, Agents, Terminal-Bench-Science, Pretraining, Evaluation, Foundation Models, Manipulation, Robot Learning</title>
+          <g aria-hidden="true">
+            <g class="kw kw--embodied" style="--i:6"><text x="-0.67" y="18.68" font-size="25.94" textLength="237.45" lengthAdjust="spacingAndGlyphs">World Action Models</text></g>
+            <g class="kw kw--embodied" style="--i:8"><text x="13.28" y="133.74" transform="rotate(-90 13.28 133.74)" font-size="18.44" textLength="107.74" lengthAdjust="spacingAndGlyphs">Manipulation</text></g>
+            <g class="kw kw--embodied" style="--i:2"><text x="56.65" y="42.78" font-size="22" textLength="125.03" lengthAdjust="spacingAndGlyphs">Embodied AI</text></g>
+            <g class="kw kw--embodied" style="--i:9"><text x="232.7" y="133.53" transform="rotate(-90 232.7 133.53)" font-size="15.73" textLength="107.56" lengthAdjust="spacingAndGlyphs">Robot Learning</text></g>
+            <g class="kw kw--llm" style="--i:0"><text x="21.36" y="65.49" font-size="21.16" textLength="124.31" lengthAdjust="spacingAndGlyphs">Post-training</text></g>
+            <g class="kw kw--llm" style="--i:4"><text x="149.87" y="65.49" font-size="21.16" textLength="66.13" lengthAdjust="spacingAndGlyphs">Agents</text></g>
+            <g class="kw kw--embodied" style="--i:1"><text x="33.68" y="89.51" font-size="17" textLength="85.25" lengthAdjust="spacingAndGlyphs">Pretraining</text></g>
+            <g class="kw kw--eval" style="--i:3"><text x="128.68" y="89.51" font-size="16" textLength="75.5" lengthAdjust="spacingAndGlyphs">Evaluation</text></g>
+            <g class="kw kw--llm" style="--i:5"><text x="55.48" y="111.56" font-size="15" textLength="126.69" lengthAdjust="spacingAndGlyphs">Foundation Models</text></g>
+            <g class="kw kw--eval" style="--i:7"><text x="22.54" y="132.16" font-size="17.73" textLength="193.3" lengthAdjust="spacingAndGlyphs">Terminal-Bench-Science</text></g>
+          </g>
+        </svg>
+      </div>
+      <blockquote class="lyric-quote hero__epigraph" lang="zh-HK" aria-label="Lyric excerpt from Eason Chan's 沙龍">
+        <p>
+          <span class="lyric-line">登高峯一秒 得獎一秒</span>
+          <span class="lyric-line">再破紀錄的一秒</span>
+          <span class="lyric-line">港灣晚燈 山頂破曉</span>
+          <span class="lyric-line">摘下懷念 記住美妙</span>
+        </p>
+        <cite>— Eason Chan，《沙龍》</cite>
+      </blockquote>
+    </div>
     
     <!-- News -->
-    <table id="news" class="page-section" data-nav-section style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;max-width:875px;">
+    <table id="news" class="page-section" data-nav-section data-reveal style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;max-width:875px;">
       <tr>
         <td style="padding:16px 16px 8px 16px;width:100%;vertical-align:middle">
           <h2 class="section-title" style="margin-bottom:8px;">News</h2>
@@ -83,7 +120,6 @@
         <td style="padding:0px 16px 16px 36px;width:100%;vertical-align:middle">
           <ul class="compact-list">
             <li>[2026/11] 🎉 <a href="https://openwam-official.github.io/">OpenWAM</a> received the <strong>Best Paper Award</strong> at the <a href="https://actiongapworkshop.github.io/">CoRL 2026 G2A Workshop</a>.</li>
-            <li>[2026/10] 🎉 <a href="https://xpolicylab.github.io/">XPolicyLab</a> received the <strong>Best Tool Paper Award</strong> at the IROS 2026 ScaleInfra Workshop.</li>
             <li>[2026/06] 🎉 I received the <strong>SenseTime Scholarship</strong> as the youngest recipient, one of 30 undergraduates selected nationwide.</li>
             <li>[2026/01] 🎉 One paper was accepted to ICRA 2026.</li>
           </ul>
@@ -92,16 +128,15 @@
     </table>
 
     <!-- Research Section -->
-    <table id="research" class="page-section" data-nav-section style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;max-width:875px;">
+    <table id="research" class="page-section" data-nav-section data-reveal style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;max-width:875px;">
       <tr>
-        <td style="padding:16px;width:100%;vertical-align:middle">
+        <td style="padding:16px 16px 4px 16px;width:100%;vertical-align:middle">
           <h2 class="section-title">Research</h2>
           <p>
-            The publications below cover my work on world action models and robot learning, from model design and pretraining to evaluation and deployment.
-            <span class="representative-line">
-              Representative works are <strong>highlighted</strong>.<br>
-              <small class="paper-meta-note">(*equal contribution, &dagger;corresponding author, &Dagger;project lead)</small>
-            </span>
+            My research focuses on world action models and robot learning.
+            <strong>Selected works</strong> are projects where I am a co-first author; <strong>other contributions</strong> are collaborations where I am a co-author.
+            <br>
+            <small class="paper-meta-note">(*equal contribution, &dagger;corresponding author, &Dagger;project lead)</small>
           </p>
         </td>
       </tr>
@@ -136,77 +171,13 @@
         }, PAPER_SWAP_FADE_MS);
       }
     </script>
+
+    <div class="research-group" data-reveal>
+      <h3 class="research-group__title">Selected Works</h3>
+    </div>
     <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;max-width:845px;">
-      <!-- GroundingPI (co-author, not highlighted) -->
-      <tr class="paper-row" onmouseout="groundingpi_stop()" onmouseover="groundingpi_start()">
-        <td style="padding:5px;width:30%;vertical-align:middle;">
-          <a class="paper-project-visual" href="https://groundingpi.github.io/" aria-label="Open the GroundingPI project page">
-            <div class="one show" id="groundingpi_one">
-              <img src="images/works/groundingpi/teaser.png" alt="GroundingPI paper teaser showing visual grounding capabilities and transfer to physical intelligence" />
-              <div class="two" id="groundingpi_two">
-                <img src="images/works/groundingpi/architecture.png" alt="GroundingPI model architecture and visual primitive output tokens" />
-              </div>
-            </div>
-          </a>
-          <script type="text/javascript">
-            function groundingpi_start() {
-              swapPaperImage("groundingpi_one", "groundingpi_two", true);
-            }
-            function groundingpi_stop() {
-              swapPaperImage("groundingpi_one", "groundingpi_two", false);
-            }
-          </script>
-        </td>
-        <td style="padding:15px;width:70%;vertical-align:middle;">
-          <a class="paper-project-title" href="https://groundingpi.github.io/">
-            <papertitle>GroundingPI: A Grounding Foundation Model towards Physical Intelligence with Visual Primitives</papertitle>
-          </a>
-          <a href="https://skywalker-yqz.github.io/">Qize Yu*&Dagger;</a>,
-          <a href="https://github.com/fan159159">Lianrui Fan*</a>,
-          <a href="https://boyuchen2004.github.io/">Boyu Chen*</a>,
-          <a href="https://screatorx.github.io/SCreatorX/">Jiaqi Liang*</a>,
-          <a href="https://github.com/AshleyD707">Xini Ding*</a>,
-          <br>
-          <a href="https://yuechen0614.github.io/">Yue Chen</a>,
-          Zetian Song,
-          <a href="https://wayrise.github.io/">Yuran Wang</a>,
-          Yi Zou,
-          <a href="https://openreview.net/profile?id=%7EKaixuan_Wang3">Kaixuan Wang</a>,
-          <a href="https://tianxingchen.github.io/">Tianxing Chen</a>,
-          <a href="https://songwxuan.github.io/">Wenxuan Song</a>,
-          <a href="https://zhoubohan0.github.io/">Bohan Zhou</a>,
-          <strong class="author-self">Mingleyang Li,</strong>
-          <a href="https://knightnemo.github.io/">Siqiao Huang</a>,
-          <a href="https://github.com/haha-yuki-haha">Yuqi Ye</a>,
-          <a href="https://hk.linkedin.com/in/caigao-jiang-309710194">Caigao Jiang</a>,
-          Wei Wei,
-          <a href="https://warshallrho.github.io/">Ruihai Wu</a>,
-          <a href="https://hangzhang.org/">Hang Zhang</a>,
-          <a href="https://geyixiao.com/">Yixiao Ge</a>,
-          <a href="https://zsc.github.io/">Shuchang Zhou</a>,
-          <a href="https://lsl.zone/">Shilong Liu</a>,
-          <a href="https://www.linkedin.com/in/xianming-liu-07264326">Xianming Liu</a>,
-          <a href="https://luoping.me/">Ping Luo&dagger;</a>,
-          <a href="https://huangshiyu13.github.io/">Shiyu Huang&dagger;</a>
-          <br>
-          <span class="paper-links-group paper-links-group--extended">
-            <span class="paper-link-item"><a class="link-with-icon" href="https://arxiv.org/abs/2609.39601"><img class="link-icon link-icon--brand" src="assets/files/icon/arxiv.svg" width="16" height="16" alt="" />Paper</a></span>
-            <span class="paper-link-item"><span class="paper-link-separator" aria-hidden="true">|</span><a class="link-with-icon" href="https://groundingpi.github.io/"><img class="link-icon link-icon--brand link-icon--project" src="assets/files/icon/project-page.svg" width="16" height="16" alt="" />Project Page</a></span>
-            <span class="paper-link-item"><span class="paper-link-separator" aria-hidden="true">|</span><a class="link-with-icon" data-github-repo="groundingpi/GroundingPI" href="https://github.com/groundingpi/GroundingPI"><img class="link-icon link-icon--brand" src="assets/files/icon/github.svg" width="16" height="16" alt="" /><span>Code<span class="github-stars" hidden> (<span class="github-star-count"></span> <span class="star-emoji" aria-hidden="true">⭐</span>)</span></span></a></span>
-            <span class="paper-link-item"><span class="paper-link-separator" aria-hidden="true">|</span><a class="link-with-icon" href="https://huggingface.co/GroundingPI/GroundingPI"><img class="link-icon link-icon--brand" src="assets/files/icon/huggingface.svg" width="16" height="16" alt="" />Hugging Face</a></span>
-          </span>
-          <br>
-          <em><a href="https://gsr-vlm.org/">AAAI 2027 GSR-VLM Workshop</a></em> (Poster)
-          <details class="paper-details">
-            <summary>More details</summary>
-            <p>
-              GroundingPI is a 4B grounding foundation model that represents points and boxes as visual primitives, achieving state-of-the-art performance across 34 grounding benchmarks (#1 on Hugging Face Daily Papers) and transferring precise perception to robotic manipulation and autonomous driving.
-            </p>
-          </details>
-        </td>
-      </tr>
       <!-- OpenWAM -->
-      <tr class="paper-row highlight-paper" onmouseout="openwam_stop()" onmouseover="openwam_start()">
+      <tr data-reveal class="paper-row highlight-paper" onmouseout="openwam_stop()" onmouseover="openwam_start()">
         <td style="padding:5px;width:30%;vertical-align:middle;">
           <a class="paper-project-visual" href="https://openwam-official.github.io/" aria-label="Open the OpenWAM project page">
             <div class="one show" id="openwam_one">
@@ -271,57 +242,8 @@
           </details>
         </td>
       </tr>
-      <!-- Paper 4: XPolicyLab (co-author, not highlighted) -->
-      <tr class="paper-row" onmouseout="paper4_stop()" onmouseover="paper4_start()">
-        <td style="padding:5px;width:30%;vertical-align:middle;">
-          <a class="paper-project-visual" href="https://xpolicylab.github.io/" aria-label="Open the XPolicyLab project page">
-            <div class="one" id="paper4_one">
-              <img src="images/works/xpolicylab/teaser.png" alt="XPolicyLab overview" />
-              <div class="two" id="paper4_two">
-                <img src="images/works/xpolicylab/method.png" alt="XPolicyLab infrastructure" />
-              </div>
-            </div>
-          </a>
-          <script type="text/javascript">
-            function paper4_start() {
-              swapPaperImage("paper4_one", "paper4_two", true);
-            }
-            function paper4_stop() {
-              swapPaperImage("paper4_one", "paper4_two", false);
-            }
-            paper4_stop();
-          </script>
-        </td>
-        <td style="padding:15px;width:70%;vertical-align:middle;">
-          <a class="paper-project-title" href="https://xpolicylab.github.io/">
-            <papertitle>XPolicyLab: A Unified Standard and Open Ecosystem for Robot Policy Evaluation and Deployment</papertitle>
-          </a>
-          <a href="https://tianxingchen.github.io/">Tianxing Chen*</a>,
-          <a href="https://yuechen0614.github.io/">Yue Chen*</a>,
-          <br>
-          &hellip;,
-          <strong class="author-self">Mingleyang Li,</strong>
-          &hellip;
-          <br>
-          <span class="paper-links-group">
-            <span class="paper-link-item"><a class="link-with-icon" href="https://arxiv.org/abs/2608.09892"><img class="link-icon link-icon--brand" src="assets/files/icon/arxiv.svg" width="16" height="16" alt="" />Paper</a></span>
-            <span class="paper-link-item"><span class="paper-link-separator" aria-hidden="true">|</span><a class="link-with-icon" href="https://xpolicylab.github.io/"><img class="link-icon link-icon--brand link-icon--project" src="assets/files/icon/project-page.svg" width="16" height="16" alt="" />Project Page</a></span>
-            <span class="paper-link-item"><span class="paper-link-separator" aria-hidden="true">|</span><a class="link-with-icon" data-github-repo="XPolicyLab/XPolicyLab" href="https://github.com/XPolicyLab/XPolicyLab"><img class="link-icon link-icon--brand" src="assets/files/icon/github.svg" width="16" height="16" alt="" /><span>Code<span class="github-stars" hidden> (<span class="github-star-count"></span> <span class="star-emoji" aria-hidden="true">⭐</span>)</span></span></a></span>
-          </span>
-          <br>
-          <strong><em>IROS 2026 @ ScaleInfra, <span style="color: #ff0000;">Best Tool Paper Award</span> (Oral Presentation)</em></strong>
-          <br>
-          <strong><em>ICRA 2026 @ ScaleInfra, <span style="color: #ff0000;">Best Tool Paper Award</span></em></strong>
-          <details class="paper-details">
-            <summary>More details</summary>
-            <p>
-              XPolicyLab is a unified standard and open ecosystem that reduces N-policy-to-M-environment integration from O(NM) to O(N+M), standardizing installation, serving, and evaluation across simulation and real-robot platforms, with 78 robot policies integrated as of November 2026.
-            </p>
-          </details>
-        </td>
-      </tr>
-      <!-- Paper 2 -->
-      <tr class="paper-row highlight-paper" onmouseout="paper2_stop()" onmouseover="paper2_start()">
+      <!-- RMBench -->
+      <tr data-reveal class="paper-row highlight-paper" onmouseout="paper2_stop()" onmouseover="paper2_start()">
         <td style="padding:5px;width:30%;vertical-align:middle;">
           <a class="paper-project-visual" href="https://rmbench.github.io/" aria-label="Open the RMBench project page">
             <div class="one" id="paper2_one">
@@ -381,58 +303,8 @@
           </details>
         </td>
       </tr>
-      <!-- Paper 3: HeteroGenManip (co-author, not highlighted) -->
-      <tr class="paper-row" onmouseout="paper3_stop()" onmouseover="paper3_start()">
-        <td style="padding:5px;width:30%;vertical-align:middle;">
-          <a class="paper-project-visual" href="https://yzmyalier.github.io/HeteroGenManip/" aria-label="Open the HeteroGenManip project page">
-            <div class="one" id="paper3_one">
-              <img src="images/works/heterogenmanip/overview.png" alt="Paper overview" />
-              <div class="two" id="paper3_two">
-                <img src="images/works/heterogenmanip/architecture.png" alt="Paper architecture" />
-              </div>
-            </div>
-          </a>
-          <script type="text/javascript">
-            function paper3_start() {
-              swapPaperImage("paper3_one", "paper3_two", true);
-            }
-            function paper3_stop() {
-              swapPaperImage("paper3_one", "paper3_two", false);
-            }
-            paper3_stop();
-          </script>
-        </td>
-        <td style="padding:15px;width:70%;vertical-align:middle;">
-          <a class="paper-project-title" href="https://yzmyalier.github.io/HeteroGenManip/">
-            <papertitle>HeteroGenManip: Generalizable Manipulation for Heterogeneous Object Interactions</papertitle>
-          </a>
-          <a href="https://github.com/stubborn111">Zhenhao Shen*</a>,
-          Zeming Yang*,
-          <br>
-          <a href="https://yuechen0614.github.io/">Yue Chen</a>,
-          <a href="https://wayrise.github.io//">Yuran Wang</a>,
-          Shengqiang Xu,
-          <strong class="author-self">Mingleyang Li,</strong>
-          <a href="https://zsdonghao.github.io/">Hao Dong</a>,
-          <a href="https://warshallrho.github.io/">Ruihai Wu&dagger;</a>
-          <br>
-          <span class="paper-links-group">
-            <span class="paper-link-item"><a class="link-with-icon" href="https://arxiv.org/abs/2605.10201"><img class="link-icon link-icon--brand" src="assets/files/icon/arxiv.svg" width="16" height="16" alt="" />Paper</a></span>
-            <span class="paper-link-item"><span class="paper-link-separator" aria-hidden="true">|</span><a class="link-with-icon" href="https://yzmyalier.github.io/HeteroGenManip/"><img class="link-icon link-icon--brand link-icon--project" src="assets/files/icon/project-page.svg" width="16" height="16" alt="" />Project Page</a></span>
-            <span class="paper-link-item"><span class="paper-link-separator" aria-hidden="true">|</span><a class="link-with-icon" data-github-repo="YzmYalier/HeteroGenManip" href="https://github.com/YzmYalier/HeteroGenManip"><img class="link-icon link-icon--brand" src="assets/files/icon/github.svg" width="16" height="16" alt="" /><span>Code<span class="github-stars" hidden> (<span class="github-star-count"></span> <span class="star-emoji" aria-hidden="true">⭐</span>)</span></span></a></span>
-          </span>
-          <br>
-          Under Review
-          <details class="paper-details">
-            <summary>More details</summary>
-            <p>
-              HeteroGenManip is a task-conditioned two-stage manipulation framework that decouples grasping from interaction, routing each object to a category-specialized foundation model via a Multi-Foundation-Model Diffusion Policy to generalize across heterogeneous object interactions.
-            </p>
-          </details>
-        </td>
-      </tr>
-      <!-- Paper 1: GarmentPile++ -->
-      <tr class="paper-row highlight-paper" onmouseout="paper1_stop()" onmouseover="paper1_start()">
+      <!-- GarmentPile++ -->
+      <tr data-reveal class="paper-row highlight-paper" onmouseout="paper1_stop()" onmouseover="paper1_start()">
         <td style="padding:5px;width:30%;vertical-align:middle;">
           <a class="paper-project-visual" href="https://garmentpile2.github.io/" aria-label="Open the GarmentPile++ project page">
             <div class="one" id="paper1_one">
@@ -484,8 +356,120 @@
       </tr>
     </table>
 
+    <!-- Other contributions: compact, co-authored collaborations -->
+    <div class="research-group research-group--other">
+      <h3 class="research-group__title" data-reveal>Other Contributions</h3>
+      <ul class="other-works">
+        <!-- GroundingPI -->
+        <li class="other-work" data-reveal>
+          <a class="paper-project-title" href="https://groundingpi.github.io/">
+            <papertitle>GroundingPI: A Grounding Foundation Model towards Physical Intelligence with Visual Primitives</papertitle>
+          </a>
+          <a href="https://skywalker-yqz.github.io/">Qize Yu*&Dagger;</a>,
+          <a href="https://github.com/fan159159">Lianrui Fan*</a>,
+          <a href="https://boyuchen2004.github.io/">Boyu Chen*</a>,
+          <a href="https://screatorx.github.io/SCreatorX/">Jiaqi Liang*</a>,
+          <a href="https://github.com/AshleyD707">Xini Ding*</a>,
+          <br>
+          <a href="https://yuechen0614.github.io/">Yue Chen</a>,
+          Zetian Song,
+          <a href="https://wayrise.github.io/">Yuran Wang</a>,
+          Yi Zou,
+          <a href="https://openreview.net/profile?id=%7EKaixuan_Wang3">Kaixuan Wang</a>,
+          <a href="https://tianxingchen.github.io/">Tianxing Chen</a>,
+          <a href="https://songwxuan.github.io/">Wenxuan Song</a>,
+          <a href="https://zhoubohan0.github.io/">Bohan Zhou</a>,
+          <strong class="author-self">Mingleyang Li,</strong>
+          <a href="https://knightnemo.github.io/">Siqiao Huang</a>,
+          <a href="https://github.com/haha-yuki-haha">Yuqi Ye</a>,
+          <a href="https://hk.linkedin.com/in/caigao-jiang-309710194">Caigao Jiang</a>,
+          Wei Wei,
+          <a href="https://warshallrho.github.io/">Ruihai Wu</a>,
+          <a href="https://hangzhang.org/">Hang Zhang</a>,
+          <a href="https://geyixiao.com/">Yixiao Ge</a>,
+          <a href="https://zsc.github.io/">Shuchang Zhou</a>,
+          <a href="https://lsl.zone/">Shilong Liu</a>,
+          <a href="https://www.linkedin.com/in/xianming-liu-07264326">Xianming Liu</a>,
+          <a href="https://luoping.me/">Ping Luo&dagger;</a>,
+          <a href="https://huangshiyu13.github.io/">Shiyu Huang&dagger;</a>
+          <br>
+          <span class="paper-links-group paper-links-group--extended">
+            <span class="paper-link-item"><a class="link-with-icon" href="https://arxiv.org/abs/2609.39601"><img class="link-icon link-icon--brand" src="assets/files/icon/arxiv.svg" width="16" height="16" alt="" />Paper</a></span>
+            <span class="paper-link-item"><span class="paper-link-separator" aria-hidden="true">|</span><a class="link-with-icon" href="https://groundingpi.github.io/"><img class="link-icon link-icon--brand link-icon--project" src="assets/files/icon/project-page.svg" width="16" height="16" alt="" />Project Page</a></span>
+            <span class="paper-link-item"><span class="paper-link-separator" aria-hidden="true">|</span><a class="link-with-icon" data-github-repo="groundingpi/GroundingPI" href="https://github.com/groundingpi/GroundingPI"><img class="link-icon link-icon--brand" src="assets/files/icon/github.svg" width="16" height="16" alt="" /><span>Code<span class="github-stars" hidden> (<span class="github-star-count"></span> <span class="star-emoji" aria-hidden="true">⭐</span>)</span></span></a></span>
+            <span class="paper-link-item"><span class="paper-link-separator" aria-hidden="true">|</span><a class="link-with-icon" href="https://huggingface.co/GroundingPI/GroundingPI"><img class="link-icon link-icon--brand" src="assets/files/icon/huggingface.svg" width="16" height="16" alt="" />Hugging Face</a></span>
+          </span>
+          <br>
+          <em><a href="https://gsr-vlm.org/">AAAI 2027 GSR-VLM Workshop</a></em> (Poster)
+          <details class="paper-details">
+            <summary>More details</summary>
+            <p>
+              GroundingPI is a 4B grounding foundation model that represents points and boxes as visual primitives, achieving state-of-the-art performance across 34 grounding benchmarks (#1 on Hugging Face Daily Papers) and transferring precise perception to robotic manipulation and autonomous driving.
+            </p>
+          </details>
+        </li>
+        <!-- XPolicyLab -->
+        <li class="other-work" data-reveal>
+          <a class="paper-project-title" href="https://xpolicylab.github.io/">
+            <papertitle>XPolicyLab: A Unified Standard and Open Ecosystem for Robot Policy Evaluation and Deployment</papertitle>
+          </a>
+          <a href="https://tianxingchen.github.io/">Tianxing Chen*</a>,
+          <a href="https://yuechen0614.github.io/">Yue Chen*</a>,
+          <br>
+          &hellip;,
+          <strong class="author-self">Mingleyang Li,</strong>
+          &hellip;
+          <br>
+          <span class="paper-links-group">
+            <span class="paper-link-item"><a class="link-with-icon" href="https://arxiv.org/abs/2608.09892"><img class="link-icon link-icon--brand" src="assets/files/icon/arxiv.svg" width="16" height="16" alt="" />Paper</a></span>
+            <span class="paper-link-item"><span class="paper-link-separator" aria-hidden="true">|</span><a class="link-with-icon" href="https://xpolicylab.github.io/"><img class="link-icon link-icon--brand link-icon--project" src="assets/files/icon/project-page.svg" width="16" height="16" alt="" />Project Page</a></span>
+            <span class="paper-link-item"><span class="paper-link-separator" aria-hidden="true">|</span><a class="link-with-icon" data-github-repo="XPolicyLab/XPolicyLab" href="https://github.com/XPolicyLab/XPolicyLab"><img class="link-icon link-icon--brand" src="assets/files/icon/github.svg" width="16" height="16" alt="" /><span>Code<span class="github-stars" hidden> (<span class="github-star-count"></span> <span class="star-emoji" aria-hidden="true">⭐</span>)</span></span></a></span>
+          </span>
+          <br>
+          <strong><em>IROS 2026 @ ScaleInfra, <span style="color: #ff0000;">Best Tool Paper Award</span> (Oral Presentation)</em></strong>
+          <br>
+          <strong><em>ICRA 2026 @ ScaleInfra, <span style="color: #ff0000;">Best Tool Paper Award</span></em></strong>
+          <details class="paper-details">
+            <summary>More details</summary>
+            <p>
+              XPolicyLab is a unified standard and open ecosystem that reduces N-policy-to-M-environment integration from O(NM) to O(N+M), standardizing installation, serving, and evaluation across simulation and real-robot platforms, with 78 robot policies integrated as of November 2026.
+            </p>
+          </details>
+        </li>
+        <!-- HeteroGenManip -->
+        <li class="other-work" data-reveal>
+          <a class="paper-project-title" href="https://yzmyalier.github.io/HeteroGenManip/">
+            <papertitle>HeteroGenManip: Generalizable Manipulation for Heterogeneous Object Interactions</papertitle>
+          </a>
+          <a href="https://github.com/stubborn111">Zhenhao Shen*</a>,
+          Zeming Yang*,
+          <br>
+          <a href="https://yuechen0614.github.io/">Yue Chen</a>,
+          <a href="https://wayrise.github.io//">Yuran Wang</a>,
+          Shengqiang Xu,
+          <strong class="author-self">Mingleyang Li,</strong>
+          <a href="https://zsdonghao.github.io/">Hao Dong</a>,
+          <a href="https://warshallrho.github.io/">Ruihai Wu&dagger;</a>
+          <br>
+          <span class="paper-links-group">
+            <span class="paper-link-item"><a class="link-with-icon" href="https://arxiv.org/abs/2605.10201"><img class="link-icon link-icon--brand" src="assets/files/icon/arxiv.svg" width="16" height="16" alt="" />Paper</a></span>
+            <span class="paper-link-item"><span class="paper-link-separator" aria-hidden="true">|</span><a class="link-with-icon" href="https://yzmyalier.github.io/HeteroGenManip/"><img class="link-icon link-icon--brand link-icon--project" src="assets/files/icon/project-page.svg" width="16" height="16" alt="" />Project Page</a></span>
+            <span class="paper-link-item"><span class="paper-link-separator" aria-hidden="true">|</span><a class="link-with-icon" data-github-repo="YzmYalier/HeteroGenManip" href="https://github.com/YzmYalier/HeteroGenManip"><img class="link-icon link-icon--brand" src="assets/files/icon/github.svg" width="16" height="16" alt="" /><span>Code<span class="github-stars" hidden> (<span class="github-star-count"></span> <span class="star-emoji" aria-hidden="true">⭐</span>)</span></span></a></span>
+          </span>
+          <br>
+          Under Review
+          <details class="paper-details">
+            <summary>More details</summary>
+            <p>
+              HeteroGenManip is a task-conditioned two-stage manipulation framework that decouples grasping from interaction, routing each object to a category-specialized foundation model via a Multi-Foundation-Model Diffusion Policy to generalize across heterogeneous object interactions.
+            </p>
+          </details>
+        </li>
+      </ul>
+    </div>
+
     <!-- Experience -->
-    <table id="experience" class="page-section" data-nav-section style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;max-width:875px;">
+    <table id="experience" class="page-section" data-nav-section data-reveal style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;max-width:875px;">
       <tr>
         <td style="padding:16px;width:100%;vertical-align:middle">
           <h2 class="section-title">Experience</h2>
@@ -493,7 +477,7 @@
       </tr>
     </table>
 
-    <table class="affiliation-table">
+    <table class="affiliation-table" data-reveal>
       <tr>
         <td class="affiliation-logo-cell">
           <div class="affiliation-logo-box">
@@ -523,7 +507,7 @@
     </table>
 
     <!-- Education -->
-    <table id="education" class="page-section" data-nav-section style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;max-width:875px;">
+    <table id="education" class="page-section" data-nav-section data-reveal style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;max-width:875px;">
       <tr>
         <td style="padding:16px;width:100%;vertical-align:middle">
           <h2 class="section-title">Education</h2>
@@ -532,7 +516,7 @@
     </table>
 
     <!-- Education entry -->
-    <table class="affiliation-table">
+    <table class="affiliation-table" data-reveal>
       <tr>
         <td class="affiliation-logo-cell">
           <div class="affiliation-logo-box">
@@ -549,7 +533,7 @@
     </table>
 
     <!-- Selected Awards and Honors -->
-    <table id="awards" class="page-section" data-nav-section style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;max-width:875px;">
+    <table id="awards" class="page-section" data-nav-section data-reveal style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;max-width:875px;">
       <tr>
         <td style="padding:16px 16px 8px 16px;width:100%;vertical-align:middle">
           <h2 class="section-title" style="margin-bottom:8px;">Selected Awards and Honors</h2>
@@ -567,7 +551,7 @@
     </table>
 
     <!-- Algorithm Competitions -->
-    <table id="algorithm-competitions" class="page-section" data-nav-section style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;max-width:875px;">
+    <table id="algorithm-competitions" class="page-section" data-nav-section data-reveal style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;max-width:875px;">
       <tr>
         <td style="padding:16px 16px 8px 16px;width:100%;vertical-align:middle">
           <h2 class="section-title" style="margin-bottom:8px;">Algorithm Competitions</h2>
@@ -588,7 +572,7 @@
     </table>
 
     <!-- Footer -->
-    <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;max-width:875px;">
+    <table data-reveal style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;max-width:875px;">
       <tr>
         <td style="padding:0px;"><hr style="margin:12px 0px;"></td>
       </tr>
@@ -596,13 +580,14 @@
         <td><p style="text-align:center">
           This homepage is designed based on <a href="https://jonbarron.info/">Jon Barron</a>'s website and deployed on <a href="https://pages.github.com/">Github Pages</a>.
           <br>
-          Last updated: Dec. 4, 2026
+          Last updated: Dec. 7, 2026
           <br>
           © 2026 Mingleyang Li
         </p>
       </tr>
     </table>
     <script src="navigation.js"></script>
+    <script src="reveal.js?v=2"></script>
     <script src="github-stars.js?v=20260909-1"></script>
   </body>
 </html>
