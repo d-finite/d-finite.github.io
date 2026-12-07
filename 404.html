@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found · Mingleyang Li</title>
+    <!-- Served for any missing path, so every URL here is absolute. -->
+    <link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png?v=1" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..500&display=swap" />
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        box-sizing: border-box;
+        background: #fff;
+        color: #1a1a1a;
+        font-family: "Outfit", "Helvetica Neue", Arial, sans-serif;
+        text-align: center;
+      }
+
+      .orbit {
+        display: block;
+        width: 168px;
+        height: 168px;
+        margin: 0 auto 20px;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+        font-size: 30px;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+      }
+
+      p {
+        margin: 0 0 22px;
+        color: #525252;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      a:hover,
+      a:focus-visible {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- The favicon's motif: a small world, its orbit, and an agent travelling round it. -->
+      <svg class="orbit" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="world" cx="0.36" cy="0.32" r="0.78">
+            <stop offset="0" stop-color="#bae6fd" />
+            <stop offset="0.45" stop-color="#38bdf8" />
+            <stop offset="1" stop-color="#2563eb" />
+          </radialGradient>
+          <!-- Lower half of the (un-rotated) orbit: the part that passes in front of the world. -->
+          <clipPath id="front" clipPathUnits="userSpaceOnUse">
+            <rect x="0" y="33" width="64" height="31" />
+          </clipPath>
+          <path id="orbit-path" d="M 55.5 33 A 23.5 8.2 0 1 1 8.5 33 A 23.5 8.2 0 1 1 55.5 33" />
+        </defs>
+        <g transform="rotate(-24 32 33)">
+          <ellipse cx="32" cy="33" rx="23.5" ry="8.2" fill="none" stroke="#cbd5e1" stroke-width="1.4" />
+          <circle class="agent" r="3.4" fill="#f59e0b">
+            <animateMotion dur="6s" repeatCount="indefinite"><mpath href="#orbit-path" /></animateMotion>
+          </circle>
+        </g>
+        <circle cx="32" cy="33" r="12.5" fill="url(#world)" />
+        <g transform="rotate(-24 32 33)" clip-path="url(#front)">
+          <ellipse cx="32" cy="33" rx="23.5" ry="8.2" fill="none" stroke="#94a3b8" stroke-width="1.4" />
+          <circle r="3.4" fill="#f59e0b">
+            <animateMotion dur="6s" repeatCount="indefinite"><mpath href="#orbit-path" /></animateMotion>
+          </circle>
+        </g>
+      </svg>
+      <h1>Page not found</h1>
+      <p>This address has drifted out of orbit.<br /><span lang="zh-CN">这个页面不存在。</span></p>
+      <a href="/">Back to the homepage &rarr;</a>
+    </main>
+    <script>
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.querySelector(".orbit").pauseAnimations();
+      }
+    </script>
+  </body>
+</html>

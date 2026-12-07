@@ -22,3 +22,10 @@ and the Hugging Face logo from its [brand assets](https://huggingface.co/brand).
 The Project Page globe uses the original color asset from
 [Microsoft Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons/blob/main/assets/Globe/SVG/ic_fluent_globe_24_color.svg)
 under the [MIT license](assets/files/icon/fluent-LICENSE.txt).
+
+Paper figures, the portrait and the PKU seal are served as WebP copies sized for the page
+(paper figures 720 px wide, portrait 480 px); the original PNG/JPG files are kept as sources.
+`images/social-card.png` is the 1200 × 630 link-preview image, rendered from an HTML layout
+of the header (name, keyword cloud, portrait) with headless Chrome. `404.html` reuses the
+favicon's world-and-orbit motif and uses absolute URLs, since GitHub Pages serves it for any
+missing path.

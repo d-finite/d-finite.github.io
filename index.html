@@ -5,11 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" content="Mingleyang Li ｜ 李铭乐洋" />
     <title>Mingleyang Li | 李铭乐洋</title>
+    <meta name="description" content="Mingleyang Li (李铭乐洋), undergraduate in the Turing Class at Peking University, working on world action models, robot learning and embodied AI." />
+    <link rel="canonical" href="https://d-finite.github.io/" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Mingleyang Li" />
+    <meta property="og:title" content="Mingleyang Li | 李铭乐洋" />
+    <meta property="og:description" content="Undergraduate, Turing Class, Peking University. World action models, robot learning and embodied AI." />
+    <meta property="og:url" content="https://d-finite.github.io/" />
+    <meta property="og:image" content="https://d-finite.github.io/images/social-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mingleyang Li, Peking University, with research keywords" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mingleyang Li",
+        "alternateName": "李铭乐洋",
+        "url": "https://d-finite.github.io/",
+        "image": "https://d-finite.github.io/images/avatar.webp",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Peking University", "url": "https://english.pku.edu.cn/" },
+        "knowsAbout": ["World Action Models", "Robot Learning", "Embodied AI", "Robotic Manipulation"],
+        "sameAs": [
+          "https://scholar.google.com/citations?user=90LnHc8AAAAJ",
+          "https://github.com/d-finite"
+        ]
+      }
+    </script>
     <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml" />
     <link rel="icon" href="favicon-32.png?v=1" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1" />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="stylesheet" href="stylesheet.css?v=20261207-7" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&display=swap" />
+    <!-- The brush face is only used for the four characters of the Chinese name, so fetch just those glyphs. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E6%9D%8E%E9%93%AD%E4%B9%90%E6%B4%8B&display=swap" />
+    <link rel="stylesheet" href="stylesheet.css?v=20261208-1" />
     <script>
       // Lets the stylesheet hold below-the-fold sections for the scroll reveal; without JS nothing is hidden.
       document.documentElement.classList.add("js");
@@ -65,7 +98,7 @@
       </div>
       <div class="hero__portrait">
         <div class="portrait">
-          <img src="images/avatar.jpg" alt="Portrait of Mingleyang Li" class="avatar" />
+          <img src="images/avatar.webp" width="480" height="480" alt="Portrait of Mingleyang Li" class="avatar" fetchpriority="high" />
           <svg class="portrait__ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
             <defs>
               <linearGradient id="portrait-ring-gradient" x1="0" y1="0" x2="1" y2="1">
@@ -177,13 +210,13 @@
     </div>
     <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;max-width:845px;">
       <!-- OpenWAM -->
-      <tr data-reveal class="paper-row highlight-paper" onmouseout="openwam_stop()" onmouseover="openwam_start()">
+      <tr data-reveal class="paper-row highlight-paper" onmouseout="openwam_stop()" onmouseover="openwam_start()" onfocusin="openwam_start()" onfocusout="openwam_stop()">
         <td style="padding:5px;width:30%;vertical-align:middle;">
           <a class="paper-project-visual" href="https://openwam-official.github.io/" aria-label="Open the OpenWAM project page">
             <div class="one show" id="openwam_one">
-              <img src="images/works/openwam/overview.png" alt="OpenWAM infrastructure, controlled studies, and pretrained model overview" />
+              <img src="images/works/openwam/overview.webp" width="720" height="285" loading="lazy" decoding="async" alt="OpenWAM infrastructure, controlled studies, and pretrained model overview" />
               <div class="two" id="openwam_two">
-                <img src="images/works/openwam/infra.png" alt="OpenWAM modular infrastructure overview" />
+                <img src="images/works/openwam/infra.webp" width="720" height="405" decoding="async" alt="OpenWAM modular infrastructure overview" />
               </div>
             </div>
           </a>
@@ -243,13 +276,13 @@
         </td>
       </tr>
       <!-- RMBench -->
-      <tr data-reveal class="paper-row highlight-paper" onmouseout="paper2_stop()" onmouseover="paper2_start()">
+      <tr data-reveal class="paper-row highlight-paper" onmouseout="paper2_stop()" onmouseover="paper2_start()" onfocusin="paper2_start()" onfocusout="paper2_stop()">
         <td style="padding:5px;width:30%;vertical-align:middle;">
           <a class="paper-project-visual" href="https://rmbench.github.io/" aria-label="Open the RMBench project page">
             <div class="one" id="paper2_one">
-              <img src="images/works/rmbench/teaser.png" alt="Paper teaser" />
+              <img src="images/works/rmbench/teaser.webp" width="720" height="419" loading="lazy" decoding="async" alt="Paper teaser" />
               <div class="two" id="paper2_two">
-                <img src="images/works/rmbench/policy.png" alt="Paper policy" />
+                <img src="images/works/rmbench/policy.webp" width="720" height="395" decoding="async" alt="Paper policy" />
               </div>
             </div>
           </a>
@@ -304,13 +337,13 @@
         </td>
       </tr>
       <!-- GarmentPile++ -->
-      <tr data-reveal class="paper-row highlight-paper" onmouseout="paper1_stop()" onmouseover="paper1_start()">
+      <tr data-reveal class="paper-row highlight-paper" onmouseout="paper1_stop()" onmouseover="paper1_start()" onfocusin="paper1_start()" onfocusout="paper1_stop()">
         <td style="padding:5px;width:30%;vertical-align:middle;">
           <a class="paper-project-visual" href="https://garmentpile2.github.io/" aria-label="Open the GarmentPile++ project page">
             <div class="one" id="paper1_one">
-              <img src="images/works/garmentpile2/teaser.png" alt="Paper teaser" />
+              <img src="images/works/garmentpile2/teaser.webp" width="720" height="197" loading="lazy" decoding="async" alt="Paper teaser" />
               <div class="two" id="paper1_two">
-                <img src="images/works/garmentpile2/pipeline.png" alt="Paper pipeline" />
+                <img src="images/works/garmentpile2/pipeline.webp" width="720" height="435" decoding="async" alt="Paper pipeline" />
               </div>
             </div>
           </a>
@@ -481,7 +514,7 @@
       <tr>
         <td class="affiliation-logo-cell">
           <div class="affiliation-logo-box">
-            <img class="affiliation-logo" src="images/organizations/naive-ai.svg" alt="Naive AI logo" />
+            <img class="affiliation-logo" src="images/organizations/naive-ai.svg" loading="lazy" decoding="async" alt="Naive AI logo" />
           </div>
         </td>
         <td class="affiliation-details">
@@ -494,7 +527,7 @@
       <tr>
         <td class="affiliation-logo-cell">
           <div class="affiliation-logo-box">
-            <img class="affiliation-logo" src="images/organizations/wuji.svg" alt="Wuji Technology logo" />
+            <img class="affiliation-logo" src="images/organizations/wuji.svg" loading="lazy" decoding="async" alt="Wuji Technology logo" />
           </div>
         </td>
         <td class="affiliation-details">
@@ -520,7 +553,7 @@
       <tr>
         <td class="affiliation-logo-cell">
           <div class="affiliation-logo-box">
-            <img class="affiliation-logo affiliation-logo--seal" src="images/PKU.png" alt="PKU logo" />
+            <img class="affiliation-logo affiliation-logo--seal" src="images/PKU.webp" width="336" height="336" loading="lazy" decoding="async" alt="PKU logo" />
           </div>
         </td>
         <td class="affiliation-details">
@@ -578,7 +611,7 @@
       </tr>
       <tr>
         <td><p style="text-align:center">
-          This homepage is designed based on <a href="https://jonbarron.info/">Jon Barron</a>'s website and deployed on <a href="https://pages.github.com/">Github Pages</a>.
+          This homepage is designed based on <a href="https://jonbarron.info/">Jon Barron</a>'s website and deployed on <a href="https://pages.github.com/">GitHub Pages</a>.
           <br>
           Last updated: Dec. 7, 2026
           <br>
@@ -587,7 +620,7 @@
       </tr>
     </table>
     <script src="navigation.js"></script>
-    <script src="reveal.js?v=2"></script>
+    <script src="reveal.js?v=3"></script>
     <script src="github-stars.js?v=20260909-1"></script>
   </body>
 </html>

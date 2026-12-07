@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Outfit:wght@300;400;500;600;700&display=swap");
+/* Fonts (Outfit, and Ma Shan Zheng subset to the Chinese name) are linked from index.html. */
 
 :root {
   /* Text colors */
@@ -621,6 +621,7 @@ papertitle {
   border-radius: 50%;
   display: block;
   width: 100%;
+  height: auto;
   transition: box-shadow 0.25s ease-in-out;
 }
 
@@ -644,6 +645,16 @@ papertitle {
   transform: rotate(-90deg);
   transform-origin: 50% 50%;
   vector-effect: non-scaling-stroke;
+}
+
+/* Pointing at the portrait redraws the ring from the load sequence, softly. */
+.portrait__ring circle {
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.5s ease;
+}
+
+.portrait:hover .portrait__ring circle {
+  stroke-dashoffset: 0;
+  opacity: 0.75;
 }
 
 .hero__epigraph {
@@ -1235,6 +1246,36 @@ em {
   }
 }
 
+/* ---------- Print: a clean paper copy (no index, tints or motion; details are opened by reveal.js) ---------- */
+@media print {
+  body {
+    padding-top: 0;
+  }
+
+  .section-nav {
+    display: none !important;
+  }
+
+  .paper-row,
+  .other-work,
+  .affiliation-table tr {
+    break-inside: avoid;
+  }
+
+  .paper-row.highlight-paper:hover {
+    background: none;
+  }
+
+  .portrait__ring {
+    display: none;
+  }
+
+  .paper-details summary::after,
+  .profile-details summary::after {
+    display: none;
+  }
+}
+
 /* ---------- Page-load choreography (about two seconds, transforms and opacity only) ----------
    Portrait focuses in and a gradient ring draws once around it; the name sharpens and the
    Chinese name is brushed in left to right; the keyword cloud blooms from its centre outwards;
@@ -1455,6 +1496,7 @@ em {
 
   .section-nav__indicator,
   .section-nav__link,
+  .portrait__ring circle,
   .section-title::after,
   .profile-details summary::after,
   .paper-details summary::after {

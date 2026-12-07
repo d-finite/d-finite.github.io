@@ -50,3 +50,16 @@
   window.addEventListener("hashchange", revealPassed);
   window.addEventListener("beforeprint", function () { items.forEach(show); });
 })();
+
+(function initPrintDetails() {
+  // A printed page cannot be clicked, so open every collapsed "More details" while printing.
+  let opened = [];
+  window.addEventListener("beforeprint", function () {
+    opened = Array.from(document.querySelectorAll("details:not([open])"));
+    opened.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener("afterprint", function () {
+    opened.forEach(function (d) { d.open = false; });
+    opened = [];
+  });
+})();
