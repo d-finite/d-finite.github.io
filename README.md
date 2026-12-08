@@ -29,3 +29,9 @@ Paper figures, the portrait and the PKU seal are served as WebP copies sized for
 of the header (name, keyword cloud, portrait) with headless Chrome. `404.html` reuses the
 favicon's world-and-orbit motif and uses absolute URLs, since GitHub Pages serves it for any
 missing path.
+
+`play.js` adds the optional layer on top of the static page: a night side behind the switch
+under the index (day is the default; the choice is kept in `localStorage`), the keyword cloud
+as a map (each word's `data-kw-key` matches the `data-kw` lists on the works and internships,
+so adding a paper means adding its keys), and the amber agent that drifts on the portrait's
+orbit and turns towards the pointer.
